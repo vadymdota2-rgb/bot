@@ -37,11 +37,24 @@
 
 ## Установка — одна команда
 
-В консоли сервера (SSH или веб-консоль хостинга):
+В консоли сервера (SSH или веб-консоль хостинга). Больше ничего ставить и
+настраивать не нужно: ни Docker, ни домена, ни открытых портов — программа
+сама ставит всё, что ей нужно.
+
+Вошли как `root` (у большинства VPS так):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vadymdota2-rgb/bot/main/install.sh | bash
+```
+
+Вошли обычным пользователем — то же с `sudo`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vadymdota2-rgb/bot/main/install.sh | sudo bash
 ```
+
+Ответ `curl: command not found` (совсем голый сервер) — сначала
+`apt-get update && apt-get install -y curl` (или с `sudo`), затем команда выше.
 
 Скрипт спросит ключ OKX, токен бота и ваш номер в Telegram, всё настроит и
 запустит. Секретные значения на экране не видны и хранятся только на

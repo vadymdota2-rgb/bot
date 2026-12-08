@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Установка copytrade-bot на свой сервер (Debian или Ubuntu), от root:
 #
-#     curl -fsSL https://raw.githubusercontent.com/vadymdota2-rgb/bot/main/install.sh | sudo bash
+#     curl -fsSL https://raw.githubusercontent.com/vadymdota2-rgb/bot/main/install.sh | bash        # вошли как root
+#     curl -fsSL https://raw.githubusercontent.com/vadymdota2-rgb/bot/main/install.sh | sudo bash   # иначе
 #
 # Что делает: ставит python3 и git; заводит системного пользователя copytrade;
 # кладёт программу в /opt/copytrade-bot; спрашивает ключ OKX (только права
@@ -23,7 +24,7 @@ ENV_BOT=/etc/copytrade-bot.env
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 die() { printf '\n\033[31m%s\033[0m\n' "$*" >&2; exit 1; }
 
-[ "$(id -u)" = 0 ] || die "Запустите от root: sudo bash install.sh"
+[ "$(id -u)" = 0 ] || die "Нужны права root: добавьте sudo — curl -fsSL https://raw.githubusercontent.com/vadymdota2-rgb/bot/main/install.sh | sudo bash"
 command -v systemctl >/dev/null || die "Нужен Linux с systemd (Debian 12/13 или Ubuntu 22.04+)."
 # Вопросы — с клавиатуры, даже когда сам скрипт пришёл через curl | bash.
 exec 3</dev/tty || die "Нет терминала для вопросов: запустите скрипт в консоли сервера."
