@@ -39,9 +39,11 @@ python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' || die "Нужен
 say "2/5. Пользователь $RUN_AS и программа в $APP"
 id -u "$RUN_AS" >/dev/null 2>&1 || useradd --system --home-dir "$DATA" --shell /usr/sbin/nologin "$RUN_AS"
 if [ -d "$APP/.git" ]; then
-    runuser -u "$RUN_AS" -- git -C "$APP" pull --ff-only -q
+    # Новой версии не получить (нет сети, репозиторий закрыт) — ставим с той, что есть.
+    runuser -u "$RUN_AS" -- env GIT_TERMINAL_PROMPT=0 git -C "$APP" pull --ff-only -q \
+        || echo "Новую версию не получить — переустановка с уже скачанной."
 else
-    git clone -q --depth 1 "$REPO" "$APP"
+    GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 "$REPO" "$APP" || die "Программу не скачать: нет сети или доступа к репозиторию."
 fi
 chown -R "$RUN_AS:$RUN_AS" "$APP"
 install -d -m 700 -o "$RUN_AS" -g "$RUN_AS" "$DATA" "$DATA/live"

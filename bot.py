@@ -326,14 +326,16 @@ class Bot:
         """Обновить программу из репозитория (git pull): служба торговли
         перезапустится сама, когда увидит новый код; бот — следом."""
         try:
+            # Без вопросов логина: репозиторий закрыт — отказ сразу, а не ожидание ввода.
             got = subprocess.run(["git", "-C", self.app, "pull", "--ff-only"], capture_output=True, text=True,
-                                 timeout=120, check=False)
+                                 timeout=120, check=False, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
         except (OSError, subprocess.SubprocessError) as e:
             self.say(f"Обновить не вышло: {e}")
             return False
         out = (got.stdout + got.stderr).strip()[-500:]
         if got.returncode != 0:
-            self.say(f"Обновить не вышло:\n{out}")
+            self.say(f"Обновить не вышло — новой версии не получить (нет сети или обновления больше не "
+                     f"раздаются). Программа работает как прежде, ничего не сломано.\n{out}")
             return False
         if "Already up to date" in out or "Уже актуально" in out:
             self.say("Обновлений нет — у вас последняя версия.")
